@@ -38,7 +38,8 @@ void loop() {
         digitalWrite(MOT_left_2, LOW);
         digitalWrite(MOT_right_1, LOW);
         digitalWrite(MOT_right_2, LOW);
-        tone(LED_BACKWARDS, 5000, 100);
+        // digitalWrite(LED_BACKWARDS, LOW);
+        tone(LED_BACKWARDS, 0, 0);
 
     } else {
         if (digitalRead(LEFT) == HIGH) {
@@ -59,9 +60,10 @@ void loop() {
 
         if (digitalRead(LEFT) == HIGH && digitalRead(RIGHT) == HIGH) { // Going Forward
             digitalWrite(ledPin, HIGH);
-            tone(LED_BACKWARDS, 5000, 100);
+            tone(LED_BACKWARDS, 2500, 1);
         } else if (digitalRead(LEFT) == LOW && digitalRead(RIGHT) == LOW) { // Going Backwards
-            digitalWrite(LED_BACKWARDS, HIGH);
+            // digitalWrite(LED_BACKWARDS, HIGH);
+            tone(LED_BACKWARDS, 1000, 1);
         } else { // Turning
             digitalWrite(ledPin, LOW);
             digitalWrite(LED_BACKWARDS, LOW);
