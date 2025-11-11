@@ -1,0 +1,28 @@
+# -----------------------------------------------------------------------------
+# Google C++ Style .clang-format
+# -----------------------------------------------------------------------------
+
+Language: Cpp
+
+# 1. BASE STYLE
+# This is the most important line.
+# It tells clang-format to use Google's C++ style guide.
+# This configures indentation, spacing, pointer alignment, etc.
+BasedOnStyle: Google
+
+# -----------------------------------------------------------------------------
+# 2. COMMON (OPTIONAL) OVERRIDES
+# These are common settings many teams add on top of the Google style.
+# -----------------------------------------------------------------------------
+
+# The default Google style uses an 80-character limit.
+# This is often too small for modern screens. 100 or 120 are common.
+ColumnLimit: 100
+
+# This is a *highly* recommended setting.
+# It automatically sorts your #includes into the order
+# specified by the Google C++ style guide (project, then system, etc.).
+SortIncludes: true
+
+# This ensures 'case' statements are indented under 'switch'.
+IndentCaseLabels: true

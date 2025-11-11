@@ -1,0 +1,137 @@
+# -----------------------------------------------------------------------------
+# An "Ideal" .clang-format File
+#
+# Based on: LLVM Style
+# This file is heavily commented to explain what each option does and
+# how to configure the most common "holy war" C++ style choices.
+# -----------------------------------------------------------------------------
+
+Language: Cpp
+
+# 1. BASE STYLE
+# We will base our configuration on the LLVM style, which is a great,
+# comprehensive default. All other options below are overrides.
+BasedOnStyle: LLVM
+
+# -----------------------------------------------------------------------------
+# 2. INDENTATION & SPACING
+# -----------------------------------------------------------------------------
+
+IndentWidth: 4
+UseTab: Never
+IndentCaseLabels: true # Indents 'case' statements under 'switch'
+
+# -----------------------------------------------------------------------------
+# 3. COLUMN LIMIT & LINE WRAPPING
+# -----------------------------------------------------------------------------
+
+# LLVM's default is 80, which is too small for modern monitors.
+# 100 or 120 are common modern choices.
+ColumnLimit: 100
+
+# When function parameters/arguments wrap, don't "bin pack" them
+# (cramming as many as possible on one line).
+# This forces a cleaner "one parameter per line" style when wrapping.
+BinPackParameters: false
+BinPackArguments: false
+
+# -----------------------------------------------------------------------------
+# 4. BRACE STYLE ("THE HOLY WAR")
+# -----------------------------------------------------------------------------
+
+# This is the "attached" style, where braces follow the statement.
+# (This is the default for LLVM, Google, and many other styles)
+#
+#   if (condition) {
+#     ...
+#   }
+#
+BreakBeforeBraces: Attach
+
+# ---
+# TO GET "ALLMAN" STYLE (braces on new lines):
+#
+#   if (condition)
+#   {
+#     ...
+#   }
+#
+# ...uncomment the line below:
+# BreakBeforeBraces: Allman
+# ---
+
+# -----------------------------------------------------------------------------
+# 5. POINTER & REFERENCE ALIGNMENT ("THE OTHER HOLY WAR")
+# -----------------------------------------------------------------------------
+
+# This is the LLVM style (C++-like), where * and & are with the type.
+# e.g., int* p;
+PointerAlignment: Left
+
+# ---
+# TO GET GOOGLE/WEBKIT STYLE (C-like):
+#
+# e.g., int *p;
+#
+# ...uncomment the line below:
+# PointerAlignment: Right
+# ---
+
+# -----------------------------------------------------------------------------
+# 6. CLASSES & STRUCTS
+# -----------------------------------------------------------------------------
+
+# This will "out-dent" the access specifiers (public, private, protected)
+# for better readability.
+#
+#   class MyClass {
+#   public:
+#     void myMethod();
+#   private:
+#     int myVar;
+#   };
+#
+AccessModifierOffset: -2
+
+# -----------------------------------------------------------------------------
+# 7. INCLUDE BLOCK SORTING (CRITICALLY USEFUL)
+# -----------------------------------------------------------------------------
+
+# This automatically sorts your #includes and groups them.
+SortIncludes: true
+IncludeBlocks: Regroup
+
+# This defines the order and grouping of your headers.
+# Lower priority numbers come first.
+IncludeCategories:
+  # 1. C++ standard library (e.g., <vector>, <string>)
+  - Regex: '^<.*>'
+    Priority: 1
+
+  # 2. C standard library (e.g., <stdio.h>)
+  - Regex: '^<.*\.h>'
+    Priority: 2
+
+  # 3. Project headers (e.g., "my_header.h", "utils/my_util.h")
+  - Regex: '^".*"'
+    Priority: 3
+
+# -----------------------------------------------------------------------------
+# 8. HELPFUL TWEAKS
+# -----------------------------------------------------------------------------
+
+# Adds comments to the end of namespaces, e.g., } // namespace my_app
+FixNamespaceComments: true
+
+# Allows short functions, ifs, and loops to be on a single line.
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+
+# Use C++11 braced initialization (e.g., int x{0};) where possible.
+Cpp11BracedListStyle: true
+
+# Standardizes 'for' loop syntax.
+# 'for (const auto& item : my_vector)'
+SpacesInContainerLiterals: true
+SpacesInParentheses: false

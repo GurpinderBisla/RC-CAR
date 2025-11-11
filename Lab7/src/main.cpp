@@ -9,66 +9,62 @@ const int ON_OFF = 26;
 const int LEFT = 25;
 const int RIGHT = 33;
 const int LED_BACKWARDS = 32;
-const int TONE = 34;
-
+const int TONE = 35;
 
 void setup() {
-  // LED Pin(s)
-  pinMode(ledPin, OUTPUT);  
+    // LED Pin(s)
+    pinMode(ledPin, OUTPUT);
 
-  // Motor Pins
-  pinMode(MOT_left_1, OUTPUT);
-  pinMode(MOT_left_2, OUTPUT);
-  pinMode(MOT_right_1, OUTPUT);
-  pinMode(MOT_right_2, OUTPUT); 
+    // Motor Pins
+    pinMode(MOT_left_1, OUTPUT);
+    pinMode(MOT_left_2, OUTPUT);
+    pinMode(MOT_right_1, OUTPUT);
+    pinMode(MOT_right_2, OUTPUT);
 
-  // Control Pins
-  pinMode(ON_OFF, INPUT);
-  pinMode(LEFT, INPUT);
-  pinMode(RIGHT, INPUT);
-  pinMode(LED_BACKWARDS, OUTPUT);
-
-  // Tone setup
-  ledcSetup(0, 2000, 8); 
-  ledcAttachPin(TONE, 0);
+    // Control Pins
+    pinMode(ON_OFF, INPUT);
+    pinMode(LEFT, INPUT);
+    pinMode(RIGHT, INPUT);
+    pinMode(LED_BACKWARDS, OUTPUT);
+    // Tone Pin
 }
 
 void loop() {
-  if (digitalRead(ON_OFF) == LOW) {
-    digitalWrite(ledPin, LOW);   
+    if (digitalRead(ON_OFF) == LOW) {
+        digitalWrite(ledPin, LOW);
+        digitalWrite(LED_BACKWARDS, LOW);
 
-    digitalWrite(MOT_left_1, LOW);  
-    digitalWrite(MOT_left_2, LOW);  
-    digitalWrite(MOT_right_1, LOW);  
-    digitalWrite(MOT_right_2, LOW);  
-  } 
-  else {
-    if (digitalRead(LEFT) == HIGH) {
-      digitalWrite(MOT_left_1, HIGH);  
-      digitalWrite(MOT_left_2, LOW);
-    } else {
-      digitalWrite(MOT_left_1, LOW);  
-      digitalWrite(MOT_left_2, HIGH);
-    }
-    
-    if (digitalRead(RIGHT) == HIGH) {
-      digitalWrite(MOT_right_1, HIGH);  
-      digitalWrite(MOT_right_2, LOW);
-    } else {
-      digitalWrite(MOT_right_1, LOW);  
-      digitalWrite(MOT_right_2, HIGH);
-    }
+        digitalWrite(MOT_left_1, LOW);
+        digitalWrite(MOT_left_2, LOW);
+        digitalWrite(MOT_right_1, LOW);
+        digitalWrite(MOT_right_2, LOW);
+        tone(LED_BACKWARDS, 5000, 100);
 
-    if (digitalRead(LEFT) == HIGH && digitalRead(RIGHT) == HIGH) { // Going Forward
-      digitalWrite(ledPin, HIGH);  
-      ledcWriteTone(0, 2000);
-    } else if (digitalRead(LEFT) == LOW && digitalRead(RIGHT) == LOW) { // Going Backwards
-      digitalWrite(LED_BACKWARDS, HIGH);   
-      ledcWriteTone(0, 500);
-    } else { // Turning
-      digitalWrite(ledPin, LOW);   
-      digitalWrite(LED_BACKWARDS, LOW);   
-      ledcWriteTone(0, 0);
+    } else {
+        if (digitalRead(LEFT) == HIGH) {
+            digitalWrite(MOT_left_1, HIGH);
+            digitalWrite(MOT_left_2, LOW);
+        } else {
+            digitalWrite(MOT_left_1, LOW);
+            digitalWrite(MOT_left_2, HIGH);
+        }
+
+        if (digitalRead(RIGHT) == HIGH) {
+            digitalWrite(MOT_right_1, HIGH);
+            digitalWrite(MOT_right_2, LOW);
+        } else {
+            digitalWrite(MOT_right_1, LOW);
+            digitalWrite(MOT_right_2, HIGH);
+        }
+
+        if (digitalRead(LEFT) == HIGH && digitalRead(RIGHT) == HIGH) { // Going Forward
+            digitalWrite(ledPin, HIGH);
+            tone(LED_BACKWARDS, 5000, 100);
+        } else if (digitalRead(LEFT) == LOW && digitalRead(RIGHT) == LOW) { // Going Backwards
+            digitalWrite(LED_BACKWARDS, HIGH);
+        } else { // Turning
+            digitalWrite(ledPin, LOW);
+            digitalWrite(LED_BACKWARDS, LOW);
+        }
     }
-  }
 }
